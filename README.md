@@ -113,7 +113,7 @@ Deploys the production version using the slug **`sense-ai`**.
     ```
 
 4.  **Publish (Studio Only):**
-    After deploying to the Studio, you can click "Publish" in the dashboard to migrate the subgraph to the decentralized network. Publishing is a transaction on Arbitrum One, where the network runs, paid in ETH there by the publishing wallet: the Base Sepolia publish cost about one cent of Arbitrum One gas, and the gateway served that subgraph within about ten minutes with no GRT signal on it. A new deployment answers slowly for its first 20 to 30 minutes, so publish well before it is needed.
+    After deploying to the Studio, you can click "Publish" in the dashboard to migrate the subgraph to the decentralized network. Publishing is a transaction on Arbitrum One, where the network runs, paid in ETH there by the publishing wallet: the Base Sepolia publish cost about one cent of Arbitrum One gas, and the gateway served that subgraph within about ten minutes with no GRT signal on it. That is one measurement, of the Base Sepolia subgraph: after any publish, and for Base mainnet in particular, check that the gateway serves the new version before anything depends on it, and add signal if no indexer has picked it up. A new deployment answers slowly for its first 20 to 30 minutes, so publish well before it is needed.
 
 ## 🔍 Live indexing-parity probe
 
