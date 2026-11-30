@@ -24,6 +24,12 @@ This project uses **Mustache** templates to manage multi-network deployments. DO
 
 Each config names one agent and one escrow. The subgraph keeps the fees and the treasury in single entities (`FeeConfig`, `ProtocolConfig`), so each agent and escrow pair gets a subgraph deployment of its own.
 
+A new pair is deployed as a new version on the existing slug (`SUBGRAPH_VERSION` names it). That
+moves the Studio's `version/latest` URL to the new pair, and once the new version is published it
+is also the version the network serves. The old pair's index stays readable only at its own
+versioned Studio URL (`…/<slug>/<its version label>`), so anything that must still read the old
+pair names that URL.
+
 ## 🚀 Deployment Workflows
 
 ### 1. Local Development (Hardhat + Docker)
@@ -107,7 +113,7 @@ Deploys the production version using the slug **`sense-ai`**.
     ```
 
 4.  **Publish (Studio Only):**
-    After deploying to the Studio, you can click "Publish" in the dashboard to migrate the subgraph to the decentralized network. This requires ETH (Base) and GRT.
+    After deploying to the Studio, you can click "Publish" in the dashboard to migrate the subgraph to the decentralized network. Publishing is a transaction on Arbitrum One, where the network runs, paid in ETH there by the publishing wallet: the Base Sepolia publish cost about one cent of Arbitrum One gas, and the gateway served that subgraph within about ten minutes with no GRT signal on it. That is one measurement, of the Base Sepolia subgraph: after any publish, and for Base mainnet in particular, check that the gateway serves the new version before anything depends on it, and add signal if no indexer has picked it up. A new deployment answers slowly for its first 20 to 30 minutes, so publish well before it is needed.
 
 ## 🔍 Live indexing-parity probe
 
