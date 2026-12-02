@@ -32,7 +32,7 @@
   },
   "overrides": {
     "axios": "0.34.0",
-    "cross-spawn": "7.0.6",
+    "cross-spawn": "7.1.2",
     "immutable": "5.1.8",
     "js-yaml": "4.3.2",
     "semver": "7.8.6",
