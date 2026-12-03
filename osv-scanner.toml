@@ -44,6 +44,11 @@ effectiveUntil = 2027-02-28
 reason = "minimatch 10.2.6, minimatch 9.0.9: fixed only in minimatch 11; required as ^9 and ^10 by glob and @oclif/core under graph-cli. graph-cli tooling only, run on a developer's machine or in CI."
 
 [[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+effectiveUntil = 2027-02-28
+reason = "minimatch 10.2.6, minimatch 9.0.9: fixed only in minimatch 11.0.8; required as ^9 by @oclif/core 4.5 and as ^10 by glob 11 and the @oclif/core 4.14 under @oclif/plugin-not-found, all under graph-cli. The advisory concerns minimatch.escape(); patterns come from graph-cli and this repository's own settings. graph-cli tooling only, run on a developer's machine or in CI."
+
+[[IgnoredVulns]]
 id = "GHSA-528h-pc64-c93x"
 effectiveUntil = 2027-02-28
 reason = "stream-json 1.9.1: required as ^1.9.1 by jayson under graph-cli; fixed only in 3.x. graph-cli tooling only, run on a developer's machine or in CI."
