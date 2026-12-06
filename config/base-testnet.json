@@ -1,11 +1,11 @@
 {
   "network": "base-sepolia",
   "EVMAIAgent": {
-    "address": "0x4a0C7e5807f9174499a8F56F2C69c61b39a4c64D",
-    "startBlock": 36720090
+    "address": "0x43bc6435E9EF893a6fa947e46cf7243cFaa1ed2e",
+    "startBlock": 66613108
   },
   "EVMAIAgentEscrow": {
-    "address": "0x36ec08471F2b995024967204D7542713cFaf5Fa4",
-    "startBlock": 36720090
+    "address": "0xdC85acFE18B37510A27FE8c6980d9151A3B90Cc6",
+    "startBlock": 66613108
   }
 }

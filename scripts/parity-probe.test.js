@@ -177,8 +177,10 @@ describe('resolveConfig', () => {
     assert.equal(c.graphUrl, 'https://graph.example/q');
     assert.equal(c.fromBlock, 100);
     assert.equal(c.toBlock, 200);
-    assert.equal(c.agent.toLowerCase(), FIXTURE.agent.toLowerCase());
-    assert.equal(c.escrow.toLowerCase(), FIXTURE.escrow.toLowerCase());
+    // The pair is whatever the network's config names: a new pair changes the file, not this test.
+    const committed = readConfig('base-testnet');
+    assert.equal(c.agent, committed.EVMAIAgent.address);
+    assert.equal(c.escrow, committed.EVMAIAgentEscrow.address);
     assert.equal(c.chunk, 200);
     assert.equal(c.toBlock, 200);
   });
