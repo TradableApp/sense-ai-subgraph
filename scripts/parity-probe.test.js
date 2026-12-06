@@ -181,6 +181,11 @@ describe('resolveConfig', () => {
     const committed = readConfig('base-testnet');
     assert.equal(c.agent, committed.EVMAIAgent.address);
     assert.equal(c.escrow, committed.EVMAIAgentEscrow.address);
+    // And the committed file names two different contract addresses, not a placeholder.
+    const address = /^0x[0-9a-fA-F]{40}$/;
+    assert.match(c.agent, address);
+    assert.match(c.escrow, address);
+    assert.notEqual(c.agent.toLowerCase(), c.escrow.toLowerCase());
     assert.equal(c.chunk, 200);
     assert.equal(c.toBlock, 200);
   });
