@@ -34,6 +34,11 @@ effectiveUntil = 2027-02-28
 reason = "glob 11.0.3: pinned exactly by @graphprotocol/graph-cli 0.98.1. Fixed in 11.1.0, but a Bun override sets every copy of a package, and this tree also holds glob 7 under rimraf. graph-cli tooling only, run on a developer's machine or in CI."
 
 [[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+effectiveUntil = 2027-02-28
+reason = "glob 11.0.3, glob 7.2.3: fixed only in glob 14.0.6; 11.0.3 is pinned exactly by @graphprotocol/graph-cli 0.98.1 and 7.2.3 is required as ^7.1.3 by rimraf 2 under it. graph-cli tooling only, run on a developer's machine or in CI, and no glob call here passes an absolute ignore pattern from outside input."
+
+[[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 effectiveUntil = 2027-02-28
 reason = "glob 11.0.3: pinned exactly by @graphprotocol/graph-cli 0.98.1; fixed only in glob 14. graph-cli tooling only, run on a developer's machine or in CI."
