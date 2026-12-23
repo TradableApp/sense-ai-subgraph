@@ -26,12 +26,12 @@ reason = "decompress 4.2.1: required as ^4.2.1 by @graphprotocol/graph-cli; no f
 [[IgnoredVulns]]
 id = "GHSA-m5fg-qjq5-56fv"
 effectiveUntil = 2027-02-28
-reason = "decompress 4.2.1: required as ^4.2.1 by @graphprotocol/graph-cli; no fixed version is published. The advisory concerns a symlink entry created with a target outside the output folder while an archive is unpacked. The CLI loads decompress only in its `graph node` command, which unpacks a graph-node release it has downloaded; no script or workflow here runs that command. graph-cli tooling only, run on a developer's machine or in CI."
+reason = "decompress 4.2.1: required as ^4.2.1 by @graphprotocol/graph-cli; no fixed version is published. The advisory concerns a symlink entry created with a target outside the output folder while an archive is unpacked. The CLI loads decompress only in its `graph node` command, and calls it there only for the Windows release of graph-node (a zip; the others are unpacked with zlib); no script or workflow here runs that command. graph-cli tooling only, run on a developer's machine or in CI."
 
 [[IgnoredVulns]]
 id = "GHSA-qcj4-cj8p-fhf4"
 effectiveUntil = 2027-02-28
-reason = "decompress 4.2.1: required as ^4.2.1 by @graphprotocol/graph-cli; no fixed version is published. The advisory concerns a path check by prefix that lets a file be written outside the output folder while an archive is unpacked. The CLI loads decompress only in its `graph node` command, which unpacks a graph-node release it has downloaded; no script or workflow here runs that command. graph-cli tooling only, run on a developer's machine or in CI."
+reason = "decompress 4.2.1: required as ^4.2.1 by @graphprotocol/graph-cli; no fixed version is published. The advisory concerns a path check by prefix that lets a file be written outside the output folder while an archive is unpacked. The CLI loads decompress only in its `graph node` command, and calls it there only for the Windows release of graph-node (a zip; the others are unpacked with zlib); no script or workflow here runs that command. graph-cli tooling only, run on a developer's machine or in CI."
 
 [[IgnoredVulns]]
 id = "GHSA-ghr5-ch3p-vcr6"
