@@ -31,7 +31,7 @@
     "mustache": "^4.2.0"
   },
   "overrides": {
-    "axios": "0.34.0",
+    "axios": "0.36.0",
     "cross-spawn": "7.1.2",
     "immutable": "5.1.8",
     "js-yaml": "4.3.2",
