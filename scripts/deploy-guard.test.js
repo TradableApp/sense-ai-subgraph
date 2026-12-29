@@ -65,8 +65,17 @@ describe("findPlaceholders", () => {
     }
   });
 
-  it("names Base mainnet as the committed mainnet config's network", () => {
+  it("names each committed config's own network", () => {
     assert.equal(readCommitted("base-mainnet.json").network, "base");
+    assert.equal(readCommitted("base-testnet.json").network, "base-sepolia");
+  });
+
+  it("gives the agent and the escrow different addresses in the committed mainnet config", () => {
+    const config = readCommitted("base-mainnet.json");
+    assert.notEqual(
+      config.EVMAIAgent.address.toLowerCase(),
+      config.EVMAIAgentEscrow.address.toLowerCase(),
+    );
   });
 
   it("flags placeholder addresses and start blocks", () => {
@@ -85,6 +94,31 @@ describe("findPlaceholders", () => {
     });
     assert.deepEqual(problems.length, 1);
     assert.match(problems[0], /EVMAIAgentEscrow\.startBlock/);
+  });
+
+  it("flags an address whose letter case is not its checksum, so a mistyped character does not pass", () => {
+    // VALID_ADDRESS with its last character changed from D to d.
+    const mistyped = `${VALID_ADDRESS.slice(0, -1)}d`;
+    const problems = guard.findPlaceholders({
+      ...resolvedConfig,
+      EVMAIAgent: { address: mistyped, startBlock: 36720090 },
+    });
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /EVMAIAgent\.address/);
+    assert.match(problems[0], /checksum/);
+  });
+
+  it("flags an address written without a checksum, in lower case", () => {
+    const problems = guard.findPlaceholders({
+      ...resolvedConfig,
+      EVMAIAgentEscrow: {
+        address: VALID_ADDRESS.toLowerCase(),
+        startBlock: 36720090,
+      },
+    });
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /EVMAIAgentEscrow\.address/);
+    assert.match(problems[0], /checksum/);
   });
 
   it("flags a missing data source rather than throwing", () => {
