@@ -1,11 +1,11 @@
 {
   "network": "base",
   "EVMAIAgent": {
-    "address": "0xYOUR_MAINNET_PROXY_ADDRESS",
-    "startBlock": 12345678
+    "address": "0x3B1945D64428f627095EB57A443466D26Ba542a4",
+    "startBlock": 76746195
   },
   "EVMAIAgentEscrow": {
-    "address": "0xYOUR_MAINNET_ESCROW_PROXY_ADDRESS",
-    "startBlock": 12345678
+    "address": "0xEbf4a4f704A1aAeD9F53152Fc0549cBfF44c0931",
+    "startBlock": 76746231
   }
 }

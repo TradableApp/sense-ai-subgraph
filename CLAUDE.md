@@ -195,7 +195,7 @@ Stale ABIs will cause mismatched event fingerprints and silent indexing failures
 
 ### Deployed Addresses
 
-The addresses of each network's fresh pair are filled on deploy day in `config/base-testnet.json` and `config/base-mainnet.json`. Each config's `startBlock` must be ≤ the block the proxy contracts were first deployed at.
+The addresses of each network's pair are in `config/base-testnet.json` and `config/base-mainnet.json`, filled on its deploy day (Base mainnet: 2026-12-29). Each config's `startBlock` must be ≤ the block the proxy contracts were first deployed at.
 
 ### dApp Polling Pattern
 
@@ -252,7 +252,7 @@ The graph-node container reaches the host Hardhat node via `host.docker.internal
 
 ## Key Notes
 
-- `deploy:testnet` / `deploy:mainnet` run `scripts/deploy-guard.js` first: both need `SUBGRAPH_VERSION=vX.Y.Z` (passed as `--version-label`, so `graph deploy` never prompts); mainnet additionally refuses while `config/base-mainnet.json` holds placeholders and unless `DEPLOY_MAINNET_CONFIRMED=1` is exported — the `sense-ai` slug is production
+- `deploy:testnet` / `deploy:mainnet` run `scripts/deploy-guard.js` first: both need `SUBGRAPH_VERSION=vX.Y.Z` (passed as `--version-label`, so `graph deploy` never prompts); mainnet additionally refuses while `config/base-mainnet.json` holds placeholders or an address not in its checksummed form, and unless `DEPLOY_MAINNET_CONFIRMED=1` is exported — the `sense-ai` slug is production
 - Local Graph node must be running (docker-compose) for `deploy-local`
 - `config/*.json` + `subgraph.template.yaml` (mustache) is the only source of addresses and start blocks; there is deliberately no `networks.json` (it was a second copy that drifted)
 - `generated/` and `build/` are output directories — never edit manually

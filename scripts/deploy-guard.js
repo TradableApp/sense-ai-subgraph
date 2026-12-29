@@ -11,8 +11,9 @@
  *     it as `--version-label`, so `graph deploy` never prompts interactively and a run is
  *     reproducible from its environment.
  * mainnet only:
- *   - config/base-mainnet.json must hold real addresses and start blocks (the committed file
- *     ships with 0xYOUR_… placeholders and startBlock 12345678 until the mainnet contracts exist).
+ *   - config/base-mainnet.json must hold real addresses and start blocks: a 0xYOUR_… placeholder
+ *     or startBlock 12345678, as a config holds before its contracts exist, is refused, and so
+ *     is an address that is not written in its checksummed form.
  *   - DEPLOY_MAINNET_CONFIRMED=1 must be exported — exactly "1" — mirroring
  *     REHEARSAL_MAINNET_CONFIRMED in tokenized-ai-agent. The `sense-ai` Studio slug is production.
  *
@@ -21,6 +22,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { keccak_256 } = require("@noble/hashes/sha3.js");
 
 const TARGETS = {
   testnet: {
@@ -49,6 +51,18 @@ function checkVersionLabel(env) {
   return null;
 }
 
+/** The address in its checksummed form (EIP-55): the case of each letter comes from the hash of the address. */
+function toChecksumAddress(address) {
+  const hex = address.slice(2).toLowerCase();
+  const hash = Buffer.from(keccak_256(new TextEncoder().encode(hex))).toString(
+    "hex",
+  );
+  const cased = [...hex].map((char, i) =>
+    parseInt(hash[i], 16) >= 8 ? char.toUpperCase() : char,
+  );
+  return `0x${cased.join("")}`;
+}
+
 function findPlaceholders(config) {
   const problems = [];
   for (const name of DATA_SOURCES) {
@@ -57,9 +71,16 @@ function findPlaceholders(config) {
       problems.push(`${name} is missing from the config`);
       continue;
     }
-    if (!ADDRESS.test(String(source.address))) {
+    const address = String(source.address);
+    if (!ADDRESS.test(address)) {
       problems.push(
         `${name}.address is a placeholder or malformed: ${JSON.stringify(source.address)}`,
+      );
+    } else if (address !== toChecksumAddress(address)) {
+      // A mistyped character almost always breaks the checksum, so the subgraph is not deployed
+      // against an address that holds no contract.
+      problems.push(
+        `${name}.address is not in its checksummed form (a mistyped character, or an address copied in lower case): ${JSON.stringify(source.address)}`,
       );
     }
     const block = source.startBlock;

@@ -9,17 +9,26 @@ const { describe, it } = require("node:test");
 const guard = require("./deploy-guard");
 
 const VALID_ADDRESS = "0x4a0C7e5807f9174499a8F56F2C69c61b39a4c64D";
+// The first example address of EIP-55, so the agent and the escrow differ as they do on a chain.
+const OTHER_VALID_ADDRESS = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed";
 const resolvedConfig = {
   network: "base",
   EVMAIAgent: { address: VALID_ADDRESS, startBlock: 36720090 },
-  EVMAIAgentEscrow: { address: VALID_ADDRESS, startBlock: 36720090 },
+  EVMAIAgentEscrow: { address: OTHER_VALID_ADDRESS, startBlock: 36720090 },
 };
-const placeholderConfig = JSON.parse(
-  fs.readFileSync(
-    path.join(__dirname, "..", "config", "base-mainnet.json"),
-    "utf8",
-  ),
-);
+// The shape a config has before its network's contracts exist.
+const placeholderConfig = {
+  network: "base",
+  EVMAIAgent: { address: "0xYOUR_MAINNET_PROXY_ADDRESS", startBlock: 12345678 },
+  EVMAIAgentEscrow: {
+    address: "0xYOUR_MAINNET_ESCROW_PROXY_ADDRESS",
+    startBlock: 12345678,
+  },
+};
+const readCommitted = (name) =>
+  JSON.parse(
+    fs.readFileSync(path.join(__dirname, "..", "config", name), "utf8"),
+  );
 
 describe("checkVersionLabel", () => {
   it("accepts a vX.Y.Z label", () => {
@@ -52,7 +61,26 @@ describe("findPlaceholders", () => {
     assert.deepEqual(guard.findPlaceholders(resolvedConfig), []);
   });
 
-  it("flags the placeholder addresses and start blocks in config/base-mainnet.json as committed", () => {
+  it("finds no placeholder in the committed mainnet and testnet configs", () => {
+    for (const name of ["base-mainnet.json", "base-testnet.json"]) {
+      assert.deepEqual(guard.findPlaceholders(readCommitted(name)), [], name);
+    }
+  });
+
+  it("names each committed config's own network", () => {
+    assert.equal(readCommitted("base-mainnet.json").network, "base");
+    assert.equal(readCommitted("base-testnet.json").network, "base-sepolia");
+  });
+
+  it("gives the agent and the escrow different addresses in the committed mainnet config", () => {
+    const config = readCommitted("base-mainnet.json");
+    assert.notEqual(
+      config.EVMAIAgent.address.toLowerCase(),
+      config.EVMAIAgentEscrow.address.toLowerCase(),
+    );
+  });
+
+  it("flags placeholder addresses and start blocks", () => {
     const problems = guard.findPlaceholders(placeholderConfig);
     assert.ok(problems.some((p) => p.includes("EVMAIAgent.address")));
     assert.ok(problems.some((p) => p.includes("EVMAIAgentEscrow.address")));
@@ -64,10 +92,48 @@ describe("findPlaceholders", () => {
   it("flags a well-formed address next to a placeholder start block", () => {
     const problems = guard.findPlaceholders({
       ...resolvedConfig,
-      EVMAIAgentEscrow: { address: VALID_ADDRESS, startBlock: 12345678 },
+      EVMAIAgentEscrow: { address: OTHER_VALID_ADDRESS, startBlock: 12345678 },
     });
     assert.deepEqual(problems.length, 1);
     assert.match(problems[0], /EVMAIAgentEscrow\.startBlock/);
+  });
+
+  it("flags an address whose letter case is not its checksum, so a mistyped character does not pass", () => {
+    // VALID_ADDRESS with its last character changed from D to d.
+    const mistyped = `${VALID_ADDRESS.slice(0, -1)}d`;
+    const problems = guard.findPlaceholders({
+      ...resolvedConfig,
+      EVMAIAgent: { address: mistyped, startBlock: 36720090 },
+    });
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /EVMAIAgent\.address/);
+    assert.match(problems[0], /checksum/);
+  });
+
+  it("flags a mistyped digit too, since every letter's case comes from a hash of the whole address", () => {
+    // VALID_ADDRESS with its first digit changed from 4 to 5; no letter is touched.
+    const mistyped = `0x5${VALID_ADDRESS.slice(3)}`;
+    assert.equal(mistyped.length, VALID_ADDRESS.length);
+    const problems = guard.findPlaceholders({
+      ...resolvedConfig,
+      EVMAIAgent: { address: mistyped, startBlock: 36720090 },
+    });
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /EVMAIAgent\.address/);
+    assert.match(problems[0], /checksum/);
+  });
+
+  it("flags an address written without a checksum, in lower case", () => {
+    const problems = guard.findPlaceholders({
+      ...resolvedConfig,
+      EVMAIAgentEscrow: {
+        address: OTHER_VALID_ADDRESS.toLowerCase(),
+        startBlock: 36720090,
+      },
+    });
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /EVMAIAgentEscrow\.address/);
+    assert.match(problems[0], /checksum/);
   });
 
   it("flags a missing data source rather than throwing", () => {
@@ -118,7 +184,7 @@ describe("run", () => {
     );
   });
 
-  it("mainnet: refuses while config/base-mainnet.json holds placeholders, even when confirmed", () => {
+  it("mainnet: refuses while the config holds placeholders, even when confirmed", () => {
     const result = guard.run(
       "mainnet",
       { SUBGRAPH_VERSION: "v1.0.0", DEPLOY_MAINNET_CONFIRMED: "1" },
