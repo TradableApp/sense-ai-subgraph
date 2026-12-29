@@ -14,12 +14,19 @@ const resolvedConfig = {
   EVMAIAgent: { address: VALID_ADDRESS, startBlock: 36720090 },
   EVMAIAgentEscrow: { address: VALID_ADDRESS, startBlock: 36720090 },
 };
-const placeholderConfig = JSON.parse(
-  fs.readFileSync(
-    path.join(__dirname, "..", "config", "base-mainnet.json"),
-    "utf8",
-  ),
-);
+// The shape a config has before its network's contracts exist.
+const placeholderConfig = {
+  network: "base",
+  EVMAIAgent: { address: "0xYOUR_MAINNET_PROXY_ADDRESS", startBlock: 12345678 },
+  EVMAIAgentEscrow: {
+    address: "0xYOUR_MAINNET_ESCROW_PROXY_ADDRESS",
+    startBlock: 12345678,
+  },
+};
+const readCommitted = (name) =>
+  JSON.parse(
+    fs.readFileSync(path.join(__dirname, "..", "config", name), "utf8"),
+  );
 
 describe("checkVersionLabel", () => {
   it("accepts a vX.Y.Z label", () => {
@@ -52,7 +59,17 @@ describe("findPlaceholders", () => {
     assert.deepEqual(guard.findPlaceholders(resolvedConfig), []);
   });
 
-  it("flags the placeholder addresses and start blocks in config/base-mainnet.json as committed", () => {
+  it("finds no placeholder in the committed mainnet and testnet configs", () => {
+    for (const name of ["base-mainnet.json", "base-testnet.json"]) {
+      assert.deepEqual(guard.findPlaceholders(readCommitted(name)), [], name);
+    }
+  });
+
+  it("names Base mainnet as the committed mainnet config's network", () => {
+    assert.equal(readCommitted("base-mainnet.json").network, "base");
+  });
+
+  it("flags placeholder addresses and start blocks", () => {
     const problems = guard.findPlaceholders(placeholderConfig);
     assert.ok(problems.some((p) => p.includes("EVMAIAgent.address")));
     assert.ok(problems.some((p) => p.includes("EVMAIAgentEscrow.address")));
@@ -118,7 +135,7 @@ describe("run", () => {
     );
   });
 
-  it("mainnet: refuses while config/base-mainnet.json holds placeholders, even when confirmed", () => {
+  it("mainnet: refuses while the config holds placeholders, even when confirmed", () => {
     const result = guard.run(
       "mainnet",
       { SUBGRAPH_VERSION: "v1.0.0", DEPLOY_MAINNET_CONFIRMED: "1" },
