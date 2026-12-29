@@ -93,7 +93,7 @@ Deploys to **The Graph Studio** using the slug `sense-ai-testnet`.
 
 Deploys the production version using the slug **`sense-ai`**.
 
-**Prerequisite:** Ensure `config/base-mainnet.json` contains the correct production contract addresses and start blocks. The committed file holds `0xYOUR_…` placeholders and `startBlock: 12345678`; the mainnet pair's addresses and start block are filled on deploy day, and `scripts/deploy-guard.js` refuses to deploy while any placeholder remains.
+**Prerequisite:** Ensure `config/base-mainnet.json` contains the correct production contract addresses and start blocks. The committed file holds the Base mainnet pair deployed on 2026-12-29, each contract with the block it was deployed in. `scripts/deploy-guard.js` refuses to deploy a config that holds a `0xYOUR_…` placeholder or `startBlock: 12345678`.
 
 1.  **Create Subgraph:**
     Create a subgraph named **`sense-ai`** in the Studio (or your custom Graph Node).

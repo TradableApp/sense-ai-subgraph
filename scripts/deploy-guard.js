@@ -11,8 +11,8 @@
  *     it as `--version-label`, so `graph deploy` never prompts interactively and a run is
  *     reproducible from its environment.
  * mainnet only:
- *   - config/base-mainnet.json must hold real addresses and start blocks (the committed file
- *     ships with 0xYOUR_… placeholders and startBlock 12345678 until the mainnet contracts exist).
+ *   - config/base-mainnet.json must hold real addresses and start blocks: a 0xYOUR_… placeholder
+ *     or startBlock 12345678, as a config holds before its contracts exist, is refused.
  *   - DEPLOY_MAINNET_CONFIRMED=1 must be exported — exactly "1" — mirroring
  *     REHEARSAL_MAINNET_CONFIRMED in tokenized-ai-agent. The `sense-ai` Studio slug is production.
  *

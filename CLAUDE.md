@@ -195,7 +195,7 @@ Stale ABIs will cause mismatched event fingerprints and silent indexing failures
 
 ### Deployed Addresses
 
-The addresses of each network's fresh pair are filled on deploy day in `config/base-testnet.json` and `config/base-mainnet.json`. Each config's `startBlock` must be ≤ the block the proxy contracts were first deployed at.
+The addresses of each network's pair are in `config/base-testnet.json` and `config/base-mainnet.json`, filled on its deploy day (Base mainnet: 2026-12-29). Each config's `startBlock` must be ≤ the block the proxy contracts were first deployed at.
 
 ### dApp Polling Pattern
 
