@@ -49,6 +49,16 @@ effectiveUntil = 2027-02-28
 reason = "glob 11.0.3: pinned exactly by @graphprotocol/graph-cli 0.98.1; fixed only in glob 14. graph-cli tooling only, run on a developer's machine or in CI."
 
 [[IgnoredVulns]]
+id = "GHSA-ph72-6qx5-m2gq"
+effectiveUntil = 2027-02-28
+reason = "glob 11.0.3: pinned exactly by @graphprotocol/graph-cli 0.98.1; fixed only in glob 15.0.5. The advisory concerns the includeChildMatches: false option; graph-cli 0.98.1 declares glob but none of its published code loads it. graph-cli tooling only, run on a developer's machine or in CI."
+
+[[IgnoredVulns]]
+id = "GHSA-w4g8-mp59-hhc3"
+effectiveUntil = 2027-02-28
+reason = "glob 11.0.3: pinned exactly by @graphprotocol/graph-cli 0.98.1; fixed only in glob 15.0.14. The advisory concerns ignore rules passed to glob (childrenIgnored); graph-cli 0.98.1 declares glob but none of its published code loads it. graph-cli tooling only, run on a developer's machine or in CI."
+
+[[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 effectiveUntil = 2027-02-28
 reason = "minimatch 10.2.6, minimatch 9.0.9: fixed only in minimatch 11; required as ^9 and ^10 by glob and @oclif/core under graph-cli. graph-cli tooling only, run on a developer's machine or in CI."
