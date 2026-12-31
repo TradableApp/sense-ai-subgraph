@@ -1,6 +1,6 @@
 {
   "name": "sense-ai",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "scripts": {
     "// --- GENERATION ---": "---",
     "config:localnet": "node scripts/gen-localnet-config.js",
